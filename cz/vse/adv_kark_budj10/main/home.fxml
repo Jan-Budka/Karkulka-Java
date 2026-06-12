@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<GridPane prefHeight="636.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cz.vse.adv_kark_budj10.main.HomeController">
+    <columnConstraints>
+        <ColumnConstraints hgrow="SOMETIMES" />
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints vgrow="NEVER" />
+        <RowConstraints vgrow="NEVER" />
+        <RowConstraints prefHeight="1.0" vgrow="SOMETIMES" />
+        <RowConstraints vgrow="NEVER" />
+        <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" vgrow="NEVER" />
+    </rowConstraints>
+    <children>
+        <MenuBar>
+            <menus>
+                <Menu mnemonicParsing="false" text="Hra">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#ukoncitHru" text="Ukončit" />
+                        <MenuItem onAction="#napovedaKlik" text="Nápověda" />
+                        <MenuItem onAction="#novaHraKlik" text="Nová hra" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+        <HBox alignment="BOTTOM_LEFT" prefHeight="0.0" prefWidth="800.0" spacing="3.0" GridPane.rowIndex="3">
+            <children>
+                <TextField fx:id="vstup" onAction="#odesliVstup" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                </TextField>
+                <Button fx:id="tlacitkoOdesli" mnemonicParsing="false" onAction="#odesliVstup" text="Odešli">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                </Button>
+            </children>
+            <padding>
+                <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+            </padding>
+        </HBox>
+        <SplitPane dividerPositions="0.3, 0.7" GridPane.rowIndex="2">
+            <items>
+                <SplitPane dividerPositions="0.09" orientation="VERTICAL">
+                    <items>
+                        <Label text="Sousední prostory" />
+                        <ListView fx:id="panelVychodu" onMouseClicked="#klikPanelVychodu" />
+                    </items>
+                </SplitPane>
+                <TextArea fx:id="vystup" editable="false">
+                    <padding>
+                        <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+                    </padding>
+                </TextArea>
+                <SplitPane dividerPositions="0.09, 0.5, 0.59" orientation="VERTICAL">
+                    <items>
+                        <Label text="Věci v prostoru" />
+                        <ListView fx:id="panelVeciProstoru" onMouseClicked="#klikPanelVeciProstoru" />
+                        <Label text="Věci v batohu" />
+                        <ListView fx:id="panelVeciBatohu" onMouseClicked="#klikPanelVeciBatohu" />
+                    </items>
+                </SplitPane>
+            </items>
+        </SplitPane>
+        <TitledPane text="Mapa" GridPane.rowIndex="1">
+            <content>
+                <HBox alignment="TOP_CENTER">
+                    <children>
+                        <Pane>
+                            <children>
+                                <ImageView fitHeight="290.0" fitWidth="341.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@herniPlan.png" />
+                                    </image>
+                                </ImageView>
+                                <ImageView fx:id="hrac" fitHeight="57.0" fitWidth="53.0" layoutX="31.0" layoutY="97.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@hrac.png" />
+                                    </image>
+                                </ImageView>
+                            </children>
+                        </Pane>
+                    </children>
+                </HBox>
+            </content>
+        </TitledPane>
+    </children>
+</GridPane>
